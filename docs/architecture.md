@@ -48,6 +48,8 @@ O monitoring-lab mede disponibilidade e latência por sondas de `/healthz` e `/r
 
 O [mimir-lab](https://github.com/tommmdl/mimir-lab) roda em um cluster próprio, `devops-sre`, com a API de uma revisão fixada do kubernetes-lab. Dois Prometheus sondam a API e enviam as amostras por `remote_write` para tenants separados em um Mimir monolítico com PVC; o Grafana lê cada tenant por um datasource próprio. Os testes reiniciam o Mimir com um dos escritores parado, para separar persistência de reenvio do Prometheus, e param o Mimir por 25 segundos para contar as amostras reenviadas depois da recuperação. O header de tenant roteia os dados; não é autenticação.
 
+O [servidor MCP](https://github.com/tommmdl/mcp-metrics-lab) roda localmente via stdio. Ele envia consultas PromQL permitidas ao Mimir para o tenant A e lê alertas diretamente do Prometheus A. O cliente consegue distinguir uma consulta sem amostras (`no_data`) de uma falha do backend.
+
 Os spans SQL observam o cliente Psycopg. Os testes de notificação conferem entrega ao receptor local. Cada lab explica o alcance dessas observações e as falhas usadas para exercitá-las.
 
 ## Onde cada ambiente fica

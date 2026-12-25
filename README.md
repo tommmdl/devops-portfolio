@@ -34,7 +34,7 @@ Labs reuse the application in different environments. The [architecture map](doc
 
 Counts belong to the executions linked above. The [results guide](docs/results.en.md) includes further evidence for self-heal, tracing and image migrations with tested rollback.
 
-## The 21 labs
+## The 22 labs
 
 | Stage | Repository | What to practise |
 | --- | --- | --- |
@@ -54,6 +54,7 @@ Counts belong to the executions linked above. The [results guide](docs/results.e
 | 7 · Observability | [tracing-lab](https://github.com/tommmdl/tracing-lab/blob/main/README.en.md) | Follow HTTP/SQL spans and locate logs using the trace ID. |
 | 7 · Observability | [alerting-lab](https://github.com/tommmdl/alerting-lab/blob/main/README.en.md) | Introduce faults and verify notifications, grouping and recovery. |
 | 7 · Observability | [mimir-lab](https://github.com/tommmdl/mimir-lab/blob/main/README.en.md) | Send metrics from two Prometheus servers to separate Mimir tenants and check persistence and recovery. |
+| 7 · Observability | [mcp-metrics-lab](https://github.com/tommmdl/mcp-metrics-lab/blob/main/README.en.md) | Query Mimir and read Prometheus alerts over MCP. Check how the client handles a rejected query or an unavailable backend. |
 | 8 · Recovery | [backup-restore-lab](https://github.com/tommmdl/backup-restore-lab/blob/main/README.en.md) | Restore resources and a PostgreSQL dump with Velero into another namespace. |
 | 8 · Recovery | [disaster-recovery-lab](https://github.com/tommmdl/disaster-recovery-lab/blob/main/README.en.md) | Recover into another cluster with the exercise source stopped and fenced. |
 | 8 · Recovery | [failover-lab](https://github.com/tommmdl/failover-lab/blob/main/README.en.md) | Perform a controlled switch with synchronous replication and return the data. |

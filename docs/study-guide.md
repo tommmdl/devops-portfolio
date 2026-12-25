@@ -42,6 +42,8 @@ O Firecracker é uma trilha independente de aprofundamento: dá para iniciá-la 
 
 ## Dependências que merecem atenção
 
+Para o [MCP](https://github.com/tommmdl/mcp-metrics-lab), clone `mcp-metrics-lab` ao lado de `mimir-lab`. Com Python 3.12+, rode primeiro os testes simulados. Para o teste real, mantenha o cluster do Mimir ativo e libere as portas locais 8025 e 8027. Confira se o cliente recebe duas amostras das sondas e rejeita a troca de tenant.
+
 A base da integração é o **kubernetes-lab**. O **argocd-lab** adota sua aplicação. O **monitoring-lab** prepara Prometheus e Grafana; o **logging-lab** acrescenta Loki e Alloy; o **tracing-lab** usa essas peças para ligar traces e logs. O **alerting-lab** reaproveita as sondas e o Prometheus. O **mimir-lab** cria o próprio cluster `devops-sre` e espera o `kubernetes-lab` como pasta irmã, na revisão do seu `config/upstream.json`. O **gitops-delivery-platform** é independente.
 
 Antes do DR, complete o backup-restore-lab e guarde o kit descrito no disaster-recovery-lab. O failover-lab usa os dois clusters, com bancos próprios. O chaos-lab instala uma aplicação e observação isoladas no cluster de estudo; siga seu preparo de kernel e permissões.

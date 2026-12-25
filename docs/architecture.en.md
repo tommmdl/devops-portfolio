@@ -48,6 +48,8 @@ Monitoring-lab measures availability and latency through `/healthz` and `/readyz
 
 [Mimir-lab](https://github.com/tommmdl/mimir-lab/blob/main/README.en.md) runs in its own `devops-sre` cluster, with the API from a pinned kubernetes-lab revision. Two Prometheus instances probe the API and send samples by `remote_write` to separate tenants in a monolithic Mimir with a PVC; Grafana reads each tenant through its own datasource. The tests restart Mimir with one writer stopped to separate persistence from Prometheus replay, and stop Mimir for 25 seconds to count the samples resent after recovery. The tenant header routes data; it is not authentication.
 
+[MCP metrics](https://github.com/tommmdl/mcp-metrics-lab/blob/main/README.en.md) runs locally over stdio. The server sends allowlisted PromQL queries to Mimir for tenant A and reads alerts directly from Prometheus A. The client can distinguish an empty result (`no_data`) from a backend error.
+
 SQL spans observe the Psycopg client. Notification tests check delivery to the local receiver. Each lab explains the scope of these observations and the faults used to exercise them.
 
 ## Where environments run
