@@ -1,0 +1,18 @@
+{
+  "environment": "Windows, Python 3.12, synthetic only",
+  "metrics": {
+    "validation": {
+      "n": 1000,
+      "brier": 0.150599,
+      "baseline_brier": 0.180593
+    },
+    "test": {
+      "n": 1000,
+      "brier": 0.160125,
+      "baseline_brier": 0.197453
+    }
+  },
+  "approved": true,
+  "model_sha256": "d7ecf0eed6a398597ee090f34c1503f5775ad66d1e38778f39b3ee00816891ac",
+  "unittest_passed": 5
+}

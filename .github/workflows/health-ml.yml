@@ -1,0 +1,23 @@
+name: Synthetic MLOps lab
+on:
+  push:
+    paths: ['innovateai-healthcare-mlops/**', '.github/workflows/health-ml.yml']
+  pull_request:
+    paths: ['innovateai-healthcare-mlops/**', '.github/workflows/health-ml.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: innovateai-healthcare-mlops
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 model.py
+      - run: python3 -m unittest -v
+      - run: docker build -t synthetic-risk:lab .

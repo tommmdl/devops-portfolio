@@ -38,6 +38,10 @@ Counts belong to the executions linked above. The [results guide](docs/results.e
 
 [Terraform plan checks for AWS](iac-security-lab/README.md) · Compare two synthetic plans, fix S3 and SSH findings, and test how the pipeline handles unknown values. Runs offline with Python.
 
+## MLOps companion exercise
+
+[Synthetic risk scoring](innovateai-healthcare-mlops/README.md) · Train a model, compare later cohorts and verify the artifact before serving it locally.
+
 ## The 22 labs
 
 | Stage | Repository | What to practise |

@@ -38,6 +38,10 @@ Os números pertencem às execuções indicadas nos links. O [guia de resultados
 
 [Validação de planos Terraform para AWS](iac-security-lab/README.pt-BR.md) · Compare dois planos sintéticos, corrija os alertas de S3 e SSH e veja como o pipeline trata valores desconhecidos. Roda offline com Python.
 
+## Exercício complementar de MLOps
+
+[Previsão de eventos sintéticos](innovateai-healthcare-mlops/README.pt-BR.md) · Treine um modelo, compare períodos e verifique o arquivo antes de iniciar a API local.
+
 ## Os 22 labs
 
 | Etapa | Repositório | O que praticar |
