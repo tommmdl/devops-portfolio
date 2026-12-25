@@ -34,6 +34,10 @@ Labs reuse the application in different environments. The [architecture map](doc
 
 Counts belong to the executions linked above. The [results guide](docs/results.en.md) includes further evidence for self-heal, tracing and image migrations with tested rollback.
 
+## DevSecOps companion exercise
+
+[Terraform plan checks for AWS](iac-security-lab/README.md) · Compare two synthetic plans, fix S3 and SSH findings, and test how the pipeline handles unknown values. Runs offline with Python.
+
 ## The 22 labs
 
 | Stage | Repository | What to practise |

@@ -34,6 +34,10 @@ Os labs reaproveitam a aplicação em ambientes diferentes. O [mapa de arquitetu
 
 Os números pertencem às execuções indicadas nos links. O [guia de resultados](docs/results.md) reúne outras evidências, incluindo self-heal, tracing e migrações de imagens com rollback testado.
 
+## Exercício complementar de DevSecOps
+
+[Validação de planos Terraform para AWS](iac-security-lab/README.pt-BR.md) · Compare dois planos sintéticos, corrija os alertas de S3 e SSH e veja como o pipeline trata valores desconhecidos. Roda offline com Python.
+
 ## Os 22 labs
 
 | Etapa | Repositório | O que praticar |

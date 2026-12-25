@@ -1,0 +1,6 @@
+__pycache__/
+*.tfplan
+*.tfstate*
+*.json
+!examples/allowed.json
+!examples/blocked.json
