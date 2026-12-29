@@ -67,3 +67,19 @@ class PolicyTests(unittest.TestCase):
     def test_missing_flag(self):
         del self.s3["after"][FLAGS[0]]
         self.assertRaises(KeyError, evaluate, self.plan)
+
+    def test_invalid_actions(self):
+        for actions in ([], None, "delete", ["unexpected"], ["delete"]):
+            with self.subTest(actions=actions):
+                self.net["actions"] = actions
+                self.assertRaises(ValueError, evaluate, self.plan)
+
+    def test_replacement_still_checked(self):
+        self.rule["cidr_ipv4"] = "0.0.0.0/0"
+        for actions in (["create", "delete"], ["delete", "create"]):
+            self.net["actions"] = actions
+            self.assertEqual(evaluate(self.plan)["status"], "BLOCK")
+
+    def test_incomplete_or_errored_plan(self):
+        for flag in ({"errored": True}, {"complete": False}):
+            self.assertRaises(ValueError, evaluate, {**self.plan, **flag})

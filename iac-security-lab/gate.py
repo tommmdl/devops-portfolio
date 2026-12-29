@@ -38,11 +38,24 @@ def public_ssh(rule):
 def evaluate(plan):
     if str(plan["format_version"]).split(".")[0] != "1":
         raise ValueError
+    if not isinstance(plan["resource_changes"], list):
+        raise ValueError
+    if plan.get("errored", False) is not False or plan.get("complete", True) is not True:
+        raise ValueError
     checked, ignored, findings = 0, 0, []
     for item in plan["resource_changes"]:
         kind = item["type"]
         change = item["change"]
-        if kind not in (S3, INGRESS) or change["actions"] == ["delete"]:
+        if kind not in (S3, INGRESS):
+            ignored += 1
+            continue
+        actions = change["actions"]
+        if actions not in (["create"], ["update"], ["no-op"], ["delete"],
+                           ["delete", "create"], ["create", "delete"]):
+            raise ValueError
+        if actions == ["delete"]:
+            if change["after"] is not None:
+                raise ValueError
             ignored += 1
             continue
         address = item["address"]
