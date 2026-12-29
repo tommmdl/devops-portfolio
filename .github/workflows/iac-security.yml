@@ -12,7 +12,7 @@ permissions:
 jobs:
   policies:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -22,3 +22,6 @@ jobs:
         run: |
           python3 -m unittest -v
           python3 gate.py examples/allowed.json
+      - name: Scan this lab with Gitleaks and verify Checkov S3 coverage
+        working-directory: iac-security-lab
+        run: python3 scan.py
